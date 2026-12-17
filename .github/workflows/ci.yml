@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       
       - name: Setup Java
         uses: eclipse-set/build/.github/actions/setup-java@main
@@ -38,11 +38,12 @@ jobs:
         run: mvn -T1.5C -B clean verify
 
       - name: Publish project
+        if: github.ref == 'refs/heads/main'
         run: mvn deploy -B -DaltDeploymentRepository=set-github::https://maven.pkg.github.com/${{ github.repository }}
 
       - name: Trigger Build SET
         if: github.ref == 'refs/heads/main' && github.repository_owner == 'eclipse-set'
-        uses: peter-evans/repository-dispatch@ff45666b9427631e3450c54a1bcbee4d9ff4d7c0 # v3.0.0
+        uses: peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697 # v4.0.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           repository: eclipse-set/set
