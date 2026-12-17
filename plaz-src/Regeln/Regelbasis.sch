@@ -1546,7 +1546,7 @@
       <xsl:param name="current" as="node()*"/>
       <xsl:param name="context" as="node()"/>
       <xsl:param name="referenz" as="xs:string*"/> 
-      
+
       <xsl:variable name="current-fstr-aneinander-zuordnung" select="key('Fstr_Aneinander_Zuordnung-fuerFstr_Aneinander', $current/Identitaet/Wert, $context)"/>
       <xsl:variable name="current-fstr-zug-rangier" select="key('Fstr_Zug_Rangier', $current-fstr-aneinander-zuordnung/ID_Fstr_Zug_Rangier/Wert, $context)"/>
       <xsl:variable name="current-fstr-fahrweg" select="key('Fstr_Fahrweg', $current-fstr-zug-rangier/ID_Fstr_Fahrweg/Wert, $context)"/>
@@ -1579,8 +1579,8 @@
          </xsl:choose>
       </xsl:variable>
       <xsl:sequence select="key('Fstr_Umfahrpunkt-fuerFstr_Fahrweg',                               key('Fstr_Fahrweg', $current-fstr-zug-rangier/ID_Fstr_Fahrweg/Wert, $context)                             /Identitaet/Wert, $context)"/>
-   </xsl:function>      
-      
+   </xsl:function>
+ 
    <xsl:function name="fx:Signal-fuerSignalbegriff" as="node()*">
       <!-- Suche Signale für Signalbegriffe über deren Signalrahmen -->
       <xsl:param name="current-signalbegriff" as="node()*"/>
@@ -1596,7 +1596,7 @@
       
       <xsl:sequence select="key('Signal_Signalbegriff-fuerSignal_Rahmen',                               key('Signal_Rahmen-fuerSignal', $current-signal/Identitaet/Wert, $context)                             /Identitaet/Wert, $context)"/>
    </xsl:function>
-   
+
    <xsl:function name="fx:SignalRahmen-fuerSignalBefestigung" as="node()*">
       <!-- Suche Signal_Rahmen für die aktuelle Signal_Befestigung unter Beachtung
          von "Fundament" bzw. "Signalausleger oder Signalbruecke" für fortgesetzte Suche -->
@@ -3296,15 +3296,6 @@
       
       <xsl:sequence select="not($current/W_Kr_Gsp_Element_Allg/W_Kr_Gsp_Stellart/Wert =           ('sonstige', 'stillgelegt_links', 'stillgelegt_rechts', 'unbestimmt', 'ZHA')) and          key('W_Kr_Anlage', $current/ID_W_Kr_Anlage/Wert, $context)             /W_Kr_Anlage_Allg/W_Kr_Art/Wert =                 ('ABW', 'DKW', 'DW', 'EKW', 'EW', 'Flachkreuzung', 'IBW',                   'EIBKW', 'EABKW', 'DBKW', 'IBW/ABW', 'ABW/IBW', 'ZHV ABW', 'ZHV IBW', 'EBKW', 'Sym. ABW', 'Eins. DW',                   'Klothoidenweiche', 'Korbbogenweiche')"/>
    </xsl:function>
-
-   <xsl:function name="fx:WGsp-75" as="xs:boolean">
-      <!-- Prüfung, ob zugehörige W_Kr_Anlage, darin W_Kr_Art = "DKW"
-            fachlicher Klartext: Doppelkreuzungsweiche -->
-      <xsl:param name="current" as="node()"/>
-      <xsl:param name="context" as="node()"/>
-      
-      <xsl:sequence select="exists(key('W_Kr_Anlage', $current/ID_W_Kr_Anlage/Wert, $context)          [W_Kr_Anlage_Allg/W_Kr_Art/Wert = ('DKW', 'DBKW')])"/>
-   </xsl:function>
    
    <xsl:function name="fx:WGsp-184" as="xs:boolean">
       <!-- Prüfung, ob Anzahl_Elektrischer_Antrieb = 0 UND
@@ -3316,7 +3307,7 @@
       <xsl:sequence select="$current/Zungenpaar/Elektrischer_Antrieb_Anzahl/Wert = '0' and          not(key('W_Kr_Gsp_Element', $current/ID_W_Kr_Gsp_Element/Wert, $context)          /W_Kr_Gsp_Element_Allg/W_Kr_Gsp_Stellart/Wert = ('Rueckfallweiche', 'ZHA'))"/>
    </xsl:function>
    
-   <xsl:function name="fx:WGsp-W_Kr_Art" as="xs:boolean">
+   <xsl:function name="fx:WGsp-W_Kr_Gsp_Element-W_Kr_Art" as="xs:boolean">
       <!-- Prüfung, ob zugehörige W_Kr_Anlage, relevante W_Kr_Art besitzt"
             fachlicher Klartext: Ob die Weiche oder die Kreuzung eine bestimmte Art hat -->
       <xsl:param name="current" as="node()"/>
@@ -3342,15 +3333,6 @@
       <xsl:param name="context" as="node()"/>
       
       <xsl:sequence select="$current/W_Kr_Gsp_Element_Allg/W_Kr_Gsp_Stellart/Wert = 'Rueckfallweiche' and              fx:ignore-nil(key('W_Kr_Gsp_Komponente-fuerW_Kr_Gsp_Element', $current/Identitaet/Wert, $context)                /Zungenpaar/Zungenpruefkontakt_Anzahl)"/>
-   </xsl:function>
-   
-   <xsl:function name="fx:WGsp-621" as="xs:boolean">
-      <!-- Prüfung, ob zugehörige W_Kr_Anlage, darin W_Kr_Art = "DW" oder "EKW"
-            fachlicher Klartext: Doppelweiche oder Einfache Kreuzungsweiche-->
-      <xsl:param name="current" as="node()"/>
-      <xsl:param name="context" as="node()"/>
-      
-      <xsl:sequence select="exists(key('W_Kr_Anlage', $current/ID_W_Kr_Anlage/Wert, $context)          [W_Kr_Anlage_Allg/W_Kr_Art/Wert = ('DW', 'EKW', 'Eins. DW', 'EBKW', 'EIBKW', 'EABKW')])"/>
    </xsl:function>
 
    <xsl:function name="fx:WGsp-644" as="xs:boolean">
@@ -3504,7 +3486,8 @@
 <include href="Flankenschutz/Flankenschutz_ID375.sch"/>
 <include href="Flankenschutz/Flankenschutz_ID53.sch"/>
 <include href="Flankenschutz/Flankenschutz_ID620.sch"/>
-<include href="Flankenschutz/Flankenschutz_ID679.sch"/>
+<include href="Flankenschutz/Flankenschutz_ID679.sch#ID679-abstract"/>
+<include href="Flankenschutz/Flankenschutz_ID679.sch#ID679"/>
 <include href="Geodaten/Geodaten_ID633.sch"/>
 <include href="Geodaten/Geodaten_ID637.sch"/>
 <include href="Gleis/Gleis_ID634.sch"/>
@@ -3540,7 +3523,8 @@
 <include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID422.sch"/>
 <include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID423.sch"/>
 <include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID424.sch"/>
-<include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID621.sch"/>
+<include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID621.sch#ID621-abstract"/>
+<include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID621.sch#ID621"/>
 <include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID635.sch"/>
 <include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID636.sch"/>
 <include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID644.sch"/>
@@ -3551,7 +3535,8 @@
 <include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID72.sch"/>
 <include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID73.sch"/>
 <include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID74.sch"/>
-<include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID75.sch"/>
+<include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID75.sch#ID75-abstract"/>
+<include href="Weichen_und_Gleissperren/Weichen_und_Gleissperren_ID75.sch#ID75"/>
 <!--Diagnostics-Erzeugung für gleichartige Bezeichnungen-->
    <diagnostics>
         <!-- Zuarbeit von allgemeinen Elementinformationen, die für die Präsentation der Fehlermeldung im PDF-/HTML-Report nützlich sind.

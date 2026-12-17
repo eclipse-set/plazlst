@@ -23,7 +23,7 @@
 				</planpro:error>
 			</planpro:test>
 			<planpro:output>W_Kr_Gsp_Element</planpro:output>
-		</iso:p><iso:include href="../incomplete/W_Kr_Gsp_Element-nil_ID_W_Kr_Anlage.xml"/><iso:include href="../incomplete/W_Kr_Gsp_Element-miss_W_Kr_Anlage.xml"/><iso:include href="../incomplete/W_Kr_Gsp_Element-nil_W_Kr_Art.xml"/><iso:rule context="W_Kr_Gsp_Element[../(parent::LST_Zustand_Ziel | parent::LST_Zustand)][fx:WGsp-W_Kr_Art(current(), parent::*, $relevante-W_Kr_Art)]" role="$Role">
+		</iso:p><iso:include href="../incomplete/W_Kr_Gsp_Element-nil_ID_W_Kr_Anlage.xml"/><iso:include href="../incomplete/W_Kr_Gsp_Element-miss_W_Kr_Anlage.xml"/><iso:include href="../incomplete/W_Kr_Gsp_Element-nil_W_Kr_Art.xml"/><iso:rule context="W_Kr_Gsp_Element[../(parent::LST_Zustand_Ziel | parent::LST_Zustand)][fx:WGsp-W_Kr_Gsp_Element-W_Kr_Art(current(), parent::*, $relevante-W_Kr_Art)]" role="$Role">
 			<iso:let name="W_Kr_Gsp_Komponente" value="key('W_Kr_Gsp_Komponente-fuerW_Kr_Gsp_Element', Identitaet/Wert, parent::*)"/>
 			<iso:assert diagnostics="guid typ bereich aufbau s1 s2 s3 s4 s5 s6 s7" test="count($W_Kr_Gsp_Komponente) = 1">Dem Kreuzungs-Element sind <iso:value-of select="if (not($W_Kr_Gsp_Komponente)) then 'weniger' else 'mehr'"/> als eine Kreuzungs-Komponente zugeordnet.</iso:assert>
 		</iso:rule></iso:pattern>

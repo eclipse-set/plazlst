@@ -17,7 +17,7 @@
     exclude-result-prefixes="xs svrl"
     version="2.0">
     
-    <xsl:variable name="dateOfDelivery">insertdate</xsl:variable>
+    <xsl:variable name="dateOfDelivery">2026-12-16</xsl:variable>
     
     <!-- The following variables support the processing duration prognosis and result in ms (milli seconds) 
             input_element_count: XPath count(//*) on the PlanPro-XML file 
